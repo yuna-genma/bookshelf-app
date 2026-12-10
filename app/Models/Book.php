@@ -38,7 +38,7 @@ class Book extends Model
         return $this->hasMany(Review::class);
     }
 
-    public function favoriteUsers(): BelongsToMany
+    public function favoritedByUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }

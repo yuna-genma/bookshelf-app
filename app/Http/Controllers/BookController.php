@@ -38,7 +38,7 @@ class BookController extends Controller
     public function create(): View
     {
         $genres = Genre::all();
-        return view('books.create', compact('genre'));
+        return view('books.create', compact('genres'));
     }
 
     public function store(StoreBookRequest $request): RedirectResponse

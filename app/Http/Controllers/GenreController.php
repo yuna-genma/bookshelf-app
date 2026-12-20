@@ -40,7 +40,7 @@ class GenreController extends Controller
         Genre::create($validated);
         return redirect()
             ->route('genres.index')
-            ->with('success', 'ジャンルを登録しました。');
+            ->with('success', 'ジャンルを作成しました。');
     }
 
     public function edit(Genre $genre): View
@@ -60,6 +60,11 @@ class GenreController extends Controller
 
     public function destroy(Genre $genre): RedirectResponse
     {
+        if ($genre->books()->exists()) {
+            return redirect()
+                ->route('genres.index')
+                ->with('error', 'このジャンルには書籍が紐付いているため削除できません。');
+        }
         $genre->delete();
         return redirect()
             ->route('genres.index')

@@ -43,9 +43,8 @@ class BookController extends Controller
 
     public function store(StoreBookRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-        $book = auth()->user()->books()->create($validated);
-        $book->genres()->attach($validated['genres']);
+        $book = Book::createWithGenres($request->user(), $request->validated());
+
         return redirect()
             ->route('books.show')
             ->with('success', '書籍を登録しました。');
@@ -64,9 +63,8 @@ class BookController extends Controller
     public function update(UpdateBookRequest $request, Book $book): RedirectResponse
     {
 
-        $validated = $request->validated();
-        $book->update($validated);
-        $book->genres()->sync($validated['genres']);
+        $this->authorize('update', $book);
+        $book->updateWithGenres($request->validated());
 
         return redirect()
             ->route('books.show', $book)

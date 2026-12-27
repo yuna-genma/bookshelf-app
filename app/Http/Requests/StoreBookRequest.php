@@ -43,7 +43,7 @@ class StoreBookRequest extends FormRequest
             'description.string' => '説明は文字列で入力してください。',
             'image_url.url' => '画像URLは有効なURL形式で入力してください。',
             'image_url.max' => '画像URLは255文字以内で入力してください。',
-            'genre_ids.required' => 'ジャンルは一つ以上選択してください。',
+            'genres.required' => 'ジャンルは一つ以上選択してください。',
             'genres.array' => 'ジャンルは配列で入力してください。',
             'genres.*.exists' => '選択されたジャンルは存在しません。',
         ];

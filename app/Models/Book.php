@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class Book extends Model
 {
@@ -41,5 +42,31 @@ class Book extends Model
     public function favoritedByUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
+
+    public function createWithGenres(User $user, array $data): self
+    {
+        return DB::transaction(function () use ($user, $data) {
+            $book = $user->books()->create($data);
+
+            if (!empty($data['genres'])) {
+                $book->genres()->attach($data['genres']);
+            }
+
+            return $book;
+        });
+    }
+
+    public function updateWithGenres(array $data): self
+    {
+        return DB::transaction(function () use ($data) {
+            $this->update($data);
+
+            if (array_key_exists('genres', $data)) {
+                $this->genres()->sync($data['genres'] ?? []);
+            }
+
+            return $this;
+        });
     }
 }

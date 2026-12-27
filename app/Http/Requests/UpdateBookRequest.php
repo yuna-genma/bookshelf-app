@@ -21,7 +21,7 @@ class UpdateBookRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
-            'isbn' => ['required', 'string', 'size:13', Rule::unique('books')->ignore($this->book),],
+            'isbn' => ['required', 'string', 'size:13', 'unique:books,isbn', Rule::unique('books')->ignore($this->book),],
             'published_date' => 'required|date',
             'description' => 'nullable|string',
             'image_url' => 'nullable|url|max:255',
@@ -48,7 +48,7 @@ class UpdateBookRequest extends FormRequest
             'description.string' => '説明は文字列で入力してください。',
             'image_url.url' => '画像URLは有効なURL形式で入力してください。',
             'image_url.max' => '画像URLは255文字以内で入力してください。',
-            'genre_ids.required' => 'ジャンルは一つ以上選択してください。',
+            'genres.required' => 'ジャンルは一つ以上選択してください。',
             'genres.array' => 'ジャンルは配列で入力してください。',
             'genres.*.exists' => '選択されたジャンルは存在しません。',
         ];
